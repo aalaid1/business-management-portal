@@ -1,0 +1,25 @@
+* { box-sizing: border-box }
+body { margin: auto; max-width: 1220px; padding: 4vw; color: #123d38; background: #f4f5ee; font: 1rem/1.6 system-ui, sans-serif }
+header { border-top: 5px solid; padding: 1.5rem 0 }
+small, label { font-weight: 650; font-size: .84rem }
+small { text-transform: uppercase; letter-spacing: .15em; color: #166451 }
+h1 { font: 500 clamp(2.6rem,7vw,6rem)/1.06 Georgia,serif; letter-spacing: -.045em; margin: .3em 0 }
+h2 { font: 500 1.8rem Georgia,serif; margin: .5em 0 }
+p { max-width: 68ch }
+.grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,285px),1fr)); gap: 1.4rem }
+article, section { min-width: 0; overflow-wrap: anywhere; border-top: 1px solid; padding: 1rem 0 }
+form, nav, .tools { display: flex; align-items: end; flex-wrap: wrap; gap: .8rem; margin-bottom: 1.6rem }
+label { flex: 1 1 9rem; min-width: 0 }
+input, select, button { display: block; font: 1rem system-ui; padding: .8rem; border: 1px solid; border-radius: 4px }
+input, select { width: 100%; margin-top: .4rem; background: #ffffffc9; color: inherit }
+button { cursor: pointer; background: #166451; color: white; border-color: transparent }
+button:hover { filter: brightness(.85) }
+a { color: #166451; font-weight: bold }
+:focus-visible { outline: 3px solid #c45916; outline-offset: 3px }
+strong { display: block; font-size: 1.85rem; font-variant-numeric: tabular-nums }
+progress { width: 100%; height: 1.5rem; accent-color: #166451 }
+#metrics { background: #123d38; color: white; padding: 1.6rem }
+#metrics small { color: #bce9ce }
+#metrics article { border: 0 }
+article { background: white; padding: 1.2rem; border-top: 3px solid #db9147 }
+article button { color: #86391f; background: transparent; padding: .3rem 0; text-decoration: underline }

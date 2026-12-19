@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockroom</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <small>Alder Supply  /  Operations</small>
+  <h1>Stockroom</h1>
+  <p>Fictional shop · Local simulation · Inventory valued at retail</p>
+</header>
+<main>
+<nav><a href="#products">Inventory</a><a href="#customers">Customers</a></nav>
+<div id="metrics" class="grid"></div>
+<p id="status" role="status">Changes stay in this browser.</p>
+<section id="products">
+<h2>Inventory</h2>
+<form id="stock">
+<label>Product<input name="item" required maxlength="60"></label>
+<label>Units<input name="units" type="number" min="0" max="99999" required></label>
+<label>Unit price ($)<input name="price" type="number" min=".01" step=".01" max="9999" required></label>
+<button>Save product</button>
+</form>
+<div id="items" class="grid"></div>
+</section>
+<section id="customers">
+<h2>Customers</h2>
+<form id="client">
+<label>Fictional company<input name="company" required maxlength="60"></label>
+<label>Account type<select name="kind"><option>Retail</option><option>Wholesale</option></select></label>
+<button>Save customer</button>
+</form>
+<div id="clients" class="grid"></div>
+</section>
+</main>
+</body>
+</html>
