@@ -23,3 +23,7 @@ progress { width: 100%; height: 1.5rem; accent-color: #166451 }
 #metrics article { border: 0 }
 article { background: white; padding: 1.2rem; border-top: 3px solid #db9147 }
 article button { color: #86391f; background: transparent; padding: .3rem 0; text-decoration: underline }
+table { width:100%; text-align:left; border-spacing:.8rem; background:white }
+details { margin-bottom:2rem }
+summary { cursor:pointer; font-weight:bold; padding:.7rem 0 }
+body { overflow-wrap:anywhere }

@@ -8,6 +8,41 @@ function add(parent, tag, text) {
   return element;
 }
 
+function download(name, text) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([text], {type:"application/json"}));
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+function valid(value) {
+  if (!value || Object.keys(value).some(k => !Object.hasOwn(initial,k))) return false;
+  const label = s => typeof s === "string" && s.trim() && s.length <= 80;
+  const number = (n,min,max) => Number.isInteger(n) && n >= min && n <= max;
+  const rows = (list,check) => Array.isArray(list) && list.length <= 2000 &&
+    list.every(row => Array.isArray(row) && check(row));
+  return rows(value.items, ([name,n,price]) => label(name) && number(n,0,99999) && number(price,1,999900)) &&
+    rows(value.clients, ([name,kind]) => label(name) && ["Wholesale","Retail"].includes(kind));
+}
+
+get("backup").onclick = () => download("backup.json", JSON.stringify(data));
+get("restore").onchange = async event => {
+  try {
+    const file = event.target.files[0];
+    if (!file || file.size > 1000000) throw Error();
+    const next = JSON.parse(await file.text());
+    if (!valid(next)) throw Error();
+    if (confirm("Replace local records with this backup?")) {
+      for (const key of Object.keys(initial)) data[key].splice(0,data[key].length,...next[key]);
+      save();
+    }
+  } catch {
+    get("status").textContent = "Invalid backup. Choose a matching JSON file under 1 MB.";
+  }
+  event.target.value = "";
+};
+
 const initial = {
   items: [["Desk lamp", 12, 3200], ["Oak tray", 3, 1850], ["Wall clock", 8, 2400]],
   clients: [["Willow Studio", "Wholesale"]]
@@ -16,7 +51,7 @@ const key = document.title + ":1";
 let data = initial;
 try {
   const saved = JSON.parse(localStorage.getItem(key));
-  if (saved && Object.keys(initial).every(k => Array.isArray(saved[k]))) data = saved;
+  if (valid(saved)) data = saved;
 } catch {
   get("status").textContent = "Local data unavailable. Using sample records.";
 }
@@ -42,7 +77,14 @@ function removeButton(parent, list, index) {
 
 const dollars = cents => (cents / 100).toLocaleString("en-US", {style:"currency", currency:"USD"});
 
+get("search").oninput = get("level").onchange = render;
+
 function render() {
+  const search = get("search").value.trim().toLowerCase();
+  const table = get("chart");
+  table.replaceChildren();
+  const headings = table.insertRow();
+  for (const name of ["Item","Units","Value","Share"]) add(headings,"th",name);
   const metrics = get("metrics");
   metrics.replaceChildren();
   const value = data.items.reduce((sum, [, units, price]) => sum + units * price, 0);
@@ -60,11 +102,22 @@ function render() {
     target.replaceChildren();
     if (!rows.length) add(target, "p", "No records yet.");
     rows.forEach(([name, amount, price], index) => {
+      if (!name.toLowerCase().includes(search)) return;
+      if (id === "items") {
+        if (get("level").selectedIndex && amount > 5) return;
+        const row = table.insertRow();
+        for (const field of [name, amount, dollars(price*amount)]) add(row,"td",field);
+        const bar = add(add(row,"td",""),"progress","");
+        bar.max = value || 1;
+        bar.value = price*amount;
+        bar.setAttribute("aria-label", name + " share of total valuation");
+      }
       const card = add(target, "article", "");
       add(card, "b", name);
       add(card, "p", id === "items" ? amount + " units × " + dollars(price) : amount);
       removeButton(card, rows, index);
     });
+    if (!target.childElementCount) add(target,'p','No matching records.');
   }
 }
 

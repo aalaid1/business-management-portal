@@ -6,7 +6,7 @@ server = ThreadingHTTPServer(("127.0.0.1", 0), SimpleHTTPRequestHandler)
 Thread(target=server.serve_forever, daemon=True).start()
 
 with sync_playwright() as runtime:
-    browser = runtime.chromium.launch(executable_path="/usr/bin/chromium")
+    browser = runtime.chromium.launch(executable_path=__import__("os").getenv("CHROMIUM", "/usr/bin/chromium"))
     page = browser.new_page()
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -30,6 +30,13 @@ with sync_playwright() as runtime:
     assert "Elm" in query("#clients").inner_text()
     query("#clients button").last.click()
     assert query("#clients article").count() == 1
+    query("#level").select_option("Low stock")
+    assert query("#chart progress").count() == 2
+    with page.expect_download() as event:
+        query("#backup").click()
+    page.on("dialog", lambda dialog: dialog.accept())
+    query("#restore").set_input_files(event.value.path())
+    page.wait_for_function("document.querySelector('#restore').value === ''")
     assert not errors, errors
     browser.close()
     print("Browser scenario passed")

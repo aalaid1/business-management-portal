@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="icon" href="data:,">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stockroom</title>
@@ -17,6 +18,12 @@
 <nav><a href="#products">Inventory</a><a href="#customers">Customers</a></nav>
 <div id="metrics" class="grid"></div>
 <p id="status" role="status">Changes stay in this browser.</p>
+<div class="tools">
+<label>Search inventory and accounts<input id="search" type="search"></label>
+<label>Stock level<select id="level"><option>All</option><option>Low stock</option></select></label>
+</div>
+<details open><summary>Stock valuation by product</summary>
+<div style="overflow:auto"><table id="chart"></table></div></details>
 <section id="products">
 <h2>Inventory</h2>
 <form id="stock">
@@ -35,6 +42,11 @@
 <button>Save customer</button>
 </form>
 <div id="clients" class="grid"></div>
+</section>
+<section>
+<h2>Local backup</h2>
+<div class="tools"><button id="backup">Export JSON</button>
+<label>Restore saved records<input type="file" accept=".json" id="restore"></label></div>
 </section>
 </main>
 </body>
