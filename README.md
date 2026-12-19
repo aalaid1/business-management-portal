@@ -18,6 +18,8 @@ Enter Oak tray with 10 units at 18.50 to update its stock by name. Add a wholesa
 
 Use Low stock to isolate quantities of five or fewer. Search matches names across the two directories. Bars show each product’s share of the entire inventory value. Export a JSON backup before restoring a different set of records. Restore replaces the local collection after confirmation.
 
+Each list holds up to 2,000 entries. Restore accepts matching JSON backups of up to 1 MB. Keep a separate copy before replacing records.
+
 ## Verification
 
 Use Python 3.10+, Node.js and Chromium on Linux. Run `python -m pip install -r requirements-dev.txt` in a virtual environment. Set `CHROMIUM` if the executable is outside /usr/bin/chromium. `python capture.py` checks basic labels, focus, images and responsive width and refreshes the two screenshots.

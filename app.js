@@ -20,10 +20,10 @@ function valid(value) {
   if (!value || Object.keys(value).some(k => !Object.hasOwn(initial,k))) return false;
   const label = s => typeof s === "string" && s.trim() && s.length <= 80;
   const number = (n,min,max) => Number.isInteger(n) && n >= min && n <= max;
-  const rows = (list,check) => Array.isArray(list) && list.length <= 2000 &&
-    list.every(row => Array.isArray(row) && check(row));
-  return rows(value.items, ([name,n,price]) => label(name) && number(n,0,99999) && number(price,1,999900)) &&
-    rows(value.clients, ([name,kind]) => label(name) && ["Wholesale","Retail"].includes(kind));
+  const rows = (list,width,check) => Array.isArray(list) && list.length <= 2000 &&
+    list.every(row => Array.isArray(row) && row.length === width && check(row));
+  return rows(value.items,3, ([name,n,price]) => label(name) && number(n,0,99999) && number(price,1,999900)) &&
+    rows(value.clients,2, ([name,kind]) => label(name) && ["Wholesale","Retail"].includes(kind));
 }
 
 get("backup").onclick = () => download("backup.json", JSON.stringify(data));
@@ -67,7 +67,9 @@ function save() {
 }
 
 function removeButton(parent, list, index) {
+  const label = parent.textContent;
   const button = add(parent, "button", "Remove");
+  button.setAttribute("aria-label", "Remove " + label);
   button.type = "button";
   button.onclick = () => {
     list.splice(index, 1);
@@ -130,6 +132,10 @@ function bind(form, rows, read) {
       return;
     }
     const index = rows.findIndex(old => old[0].toLowerCase() === row[0].toLowerCase());
+    if (index < 0 && rows.length >= 2000) {
+      get("status").textContent = "Remove a record first. Each list supports 2,000 entries.";
+      return;
+    }
     rows[index < 0 ? rows.length : index] = row;
     event.target.reset();
     save();

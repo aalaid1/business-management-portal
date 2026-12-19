@@ -38,6 +38,11 @@ with sync_playwright() as runtime:
     page.on("dialog", lambda dialog: dialog.accept())
     query("#restore").set_input_files(event.value.path())
     page.wait_for_function("document.querySelector('#restore').value === ''")
+    before = page.evaluate("JSON.stringify(localStorage)")
+    query("#restore").set_input_files(dict(name="invalid.json", mimeType="application/json",
+        buffer=b'{"items":[["Tray",2,500,"unexpected"]],"clients":[]}'))
+    page.wait_for_function("document.querySelector('#status').textContent.includes('Invalid backup')")
+    assert page.evaluate("JSON.stringify(localStorage)") == before
     assert not errors, errors
     browser.close()
     print("Browser scenario passed")
