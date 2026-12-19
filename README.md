@@ -32,7 +32,7 @@ node --check app.js && python test_ui.py
 
 Use fictional records only. Local storage is unencrypted and shared by this browser origin. No authentication or backend exists. Retail value excludes actual sales. A future revision could track stock movements.
 
-Private portfolio. No license is granted.
+No license is granted.
 
 ## Academic context
 
