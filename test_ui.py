@@ -16,6 +16,7 @@ with sync_playwright() as runtime:
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     query = page.locator
     assert "$631.50" in query("#metrics").inner_text()
+    assert query("#metrics article").first.evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(18, 61, 56)"
     query("[name=item]").fill("Tray")
     query("[name=units]").fill("-1")
     query("[name=price]").fill("2")
